@@ -1,0 +1,142 @@
+# ai-use-case-prioritizer - example portfolio of four AI use cases.
+#
+# Fictional mid-sized company: 450 employees, Germany ("Mittelstand").
+# Every number below is an illustrative PLANNING ASSUMPTION, not a measured
+# value. All assumptions (rate, adoption ramp, compliance multipliers,
+# scenario factors) are documented in docs/assumptions_log.md together with
+# the real cost anchors they are derived from.
+#
+# risk_level must be one of: minimal | limited | high_risk | prohibited
+#   (EU AI Act framing - see docs/methodology.md)
+
+company:
+  name: "Mittelstand Beispiel GmbH (fictional)"
+  employees: 450
+
+use_cases:
+  # ------------------------------------------------------------------ 1
+  - id: rag-support
+    name: "Internal RAG knowledge assistant (technical support)"
+    domain: "Technical Support / Knowledge Management"
+    risk_level: limited
+    risk_rationale: >
+      Retrieves internal documents and quotes them to employees. No Annex III
+      high-risk use, no biometric data, no automated decisions about people;
+      the binding duty is the Art. 50 transparency notice (the user must know
+      they are interacting with an AI system).
+    value:
+      financial_potential: 4
+      strategic_fit: 4
+      bottleneck_relief: 4
+    feasibility:
+      data_readiness: 4
+      technical_complexity: 4
+      org_readiness: 4
+    capex:
+      concept_data: 18000
+      development: 35000
+      governance_compliance: 4000     # x limited multiplier
+      change_training: 6000
+    opex:
+      inference_hosting: 9600         # local GPU host, see assumptions A4
+      monitoring_maintenance: 6000
+      hitl_review: 2400
+    benefits:
+      hours_saved_annual: 3200
+      hourly_rate_eur: 65
+      error_reduction_annual: 5000
+
+  # ------------------------------------------------------------------ 2
+  - id: contract-review
+    name: "Automated contract & offer review with HITL"
+    domain: "Legal / Procurement"
+    risk_level: limited
+    risk_rationale: >
+      Drafts and flags clauses for a human reviewer; output never binds on its
+      own (human-in-the-loop). Transparency duty (Art. 50) plus an internal
+      four-eyes rule before any external send. Not Annex III, but data
+      sensitivity (contracts) drives governance and review effort.
+    value:
+      financial_potential: 5
+      strategic_fit: 5
+      bottleneck_relief: 4
+    feasibility:
+      data_readiness: 3
+      technical_complexity: 2
+      org_readiness: 4
+    capex:
+      concept_data: 25000
+      development: 60000
+      governance_compliance: 6000
+      change_training: 10000
+    opex:
+      inference_hosting: 18000
+      monitoring_maintenance: 12000
+      hitl_review: 24000              # strong HITL by design
+    benefits:
+      hours_saved_annual: 4500
+      hourly_rate_eur: 65
+      error_reduction_annual: 12000
+
+  # ------------------------------------------------------------------ 3
+  - id: cv-screening
+    name: "AI-assisted CV screening in recruiting (HR)"
+    domain: "Human Resources"
+    risk_level: high_risk
+    risk_rationale: >
+      EU AI Act Annex III, point 4 (employment): AI systems used to filter,
+      rank or evaluate candidates are HIGH-RISK. Requires a risk-management
+      system, data governance, logging, human oversight and a quality
+      management system before any deployment.
+    value:
+      financial_potential: 4
+      strategic_fit: 4
+      bottleneck_relief: 5
+    feasibility:
+      data_readiness: 4
+      technical_complexity: 3
+      org_readiness: 2
+    capex:
+      concept_data: 20000
+      development: 45000
+      governance_compliance: 15000    # x high_risk multiplier
+      change_training: 12000
+    opex:
+      inference_hosting: 12000
+      monitoring_maintenance: 18000   # drift + bias monitoring
+      hitl_review: 40000              # mandatory human oversight
+    benefits:
+      hours_saved_annual: 2000
+      hourly_rate_eur: 65
+      error_reduction_annual: 3000
+
+  # ------------------------------------------------------------------ 4
+  - id: emotion-callcenter
+    name: "Emotion recognition in the call center for staff evaluation"
+    domain: "Customer Service / People Analytics"
+    risk_level: prohibited
+    risk_rationale: >
+      EU AI Act Art. 5(1)(f): AI systems to infer emotions of a natural person
+      in the workplace are a PROHIBITED practice. The business case is
+      irrelevant - the use is barred. Hard stop, no scoring relief.
+    value:
+      financial_potential: 5
+      strategic_fit: 3
+      bottleneck_relief: 5
+    feasibility:
+      data_readiness: 4
+      technical_complexity: 3
+      org_readiness: 3
+    capex:
+      concept_data: 15000
+      development: 40000
+      governance_compliance: 20000
+      change_training: 8000
+    opex:
+      inference_hosting: 15000
+      monitoring_maintenance: 20000
+      hitl_review: 30000
+    benefits:
+      hours_saved_annual: 5000
+      hourly_rate_eur: 65
+      error_reduction_annual: 8000

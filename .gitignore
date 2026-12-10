@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Generated reports (regenerate with `python -m src.report_generator`)
+# charts are committed on purpose; nothing generated is ignored here.
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets & local data (never commit)
+.env
+*.key
+*.pem
+*.sqlite
+*.db
+
+# Build / coverage artefacts
+dist/
+build/
+coverage/
