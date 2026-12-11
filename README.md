@@ -133,7 +133,7 @@ the same thread end to end - govern, build, secure:
 |---|---|
 | [**hermes-governance-framework**](https://github.com/scopesfrank/hermes-governance-framework) | Evidence-based governance gates, fail-closed, EU AI Act Art. 50 |
 | [**local-rag-rbac**](https://github.com/scopesfrank/local-rag-rbac) | Local RAG with RBAC, fail-closed retrieval gate, evaluation |
-| [**devsecops-showcase**](https://github.com/scopesfrank/devsecops-showcase) | DevSecOps pipeline: SAST, container/IaC gates, secret [SECRET] |
+| [**devsecops-showcase**](https://github.com/scopesfrank/devsecops-showcase) | DevSecOps pipeline: SAST, container/IaC gates, secret scanning |
 
 The costs in this repo are anchored to real work in those projects: on-premise
 inference cost from `local-rag-rbac`, continuous compliance-automation effort
