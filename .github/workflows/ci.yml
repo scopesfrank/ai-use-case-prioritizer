@@ -1,4 +1,4 @@
-name: CI
+name: ai-use-case-prioritizer CI
 
 on:
   push:
