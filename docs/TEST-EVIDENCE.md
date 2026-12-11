@@ -4,16 +4,16 @@
 
 ## Metadaten
 
-- **Lauf (CET):** 2026-12-10T23:08:56+0100
+- **Lauf (CET):** 2026-12-11T15:08:09+0100
 - **Testbefehl:** `<hermes-root>\AppData\Local\hermes\tools\python-3.14.9+20261021-win32-x64\python.exe -m pytest`
-- **Commit:** `4ac487b3d8b920a441f0f10d74b0f298794aef54` (main)
-- **Commit-Zeitstempel:** 2026-12-10T22:38:14+01:00
+- **Commit:** `7103f39b09f84cf069b6c88a34482e58f97f0b0c` (main)
+- **Commit-Zeitstempel:** 2026-12-11T14:10:25+01:00
 - **Working tree dirty:** nein
 - **Status:** `pass`
 - **Exit-Code:** 0
-- **Dauer:** 1.2 s
-- **Roh-Log:** `run-20261210T230901.log` (496 bytes)
-- **SHA256 (Log):** `7e5f5d3d5885029cd0c6bf6f6020a33b41fbe12546b246c3fa15018fd56bef24`
+- **Dauer:** 1.7 s
+- **Roh-Log:** `run-20261211T150814.log` (496 bytes)
+- **SHA256 (Log):** `0da990471f8ed21b799e0da9d403f4177e9f6a403f1718f2e835428542c8591a`
 
 ## Ergebnis
 
