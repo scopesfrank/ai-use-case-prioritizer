@@ -4,6 +4,9 @@
 
 [![CI](https://github.com/scopesfrank/ai-use-case-prioritizer/actions/workflows/ci.yml/badge.svg)](https://github.com/scopesfrank/ai-use-case-prioritizer/actions/workflows/ci.yml)
 
+> **Status: lauffähige Referenzimplementierung.** Eigenständig und lauffähig; ein Referenz-Framework
+> zur Priorisierung - **kein Produktiv-Deployment**.
+
 **Strategie, Business Case, 3-Jahres-ROI und EU-AI-Act-Governance für ein
 KI-Portfolio - als nachvollziehbare, getestete Rechnung statt als Foliensatz.**
 

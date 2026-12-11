@@ -4,6 +4,9 @@
 
 [![CI](https://github.com/scopesfrank/ai-use-case-prioritizer/actions/workflows/ci.yml/badge.svg)](https://github.com/scopesfrank/ai-use-case-prioritizer/actions/workflows/ci.yml)
 
+> **Status: working reference implementation.** Self-contained and runnable; a reference framework
+> for prioritisation - **not a production deployment**.
+
 **Strategy, business case, 3-year ROI and EU AI Act governance for an AI
 portfolio - as a reproducible, tested calculation, not a slide.**
 
