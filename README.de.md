@@ -137,7 +137,7 @@ das denselben roten Faden durchgängig zeigt - govern, build, secure:
 |---|---|
 | [**hermes-governance-framework**](https://github.com/scopesfrank/hermes-governance-framework) | Evidenzbasierte Governance-Gates, fail-closed, EU AI Act Art. 50 |
 | [**local-rag-rbac**](https://github.com/scopesfrank/local-rag-rbac) | Lokales RAG mit RBAC, fail-closed Retrieval-Gate, Evaluation |
-| [**devsecops-showcase**](https://github.com/scopesfrank/devsecops-showcase) | DevSecOps-Pipeline: SAST, Container/IaC-Gates, Secret-[SCAN] |
+| [**devsecops-showcase**](https://github.com/scopesfrank/devsecops-showcase) | DevSecOps-Pipeline: SAST, Container/IaC-Gates, Secret-Scanning |
 
 Die Kosten dieses Repos sind an reale Arbeit aus diesen Projekten angelehnt:
 On-Premise-Inferenzkosten aus `local-rag-rbac`, kontinuierlicher
