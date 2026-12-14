@@ -1,19 +1,19 @@
-# Test-Evidenz — ai-use-case-prioritizer
+# Test-Evidenz - ai-use-case-prioritizer
 
-> Automatisch erzeugt von `tools/test-evidence/gen_evidence.py` — reproduzierbar, nicht handgepflegt.
+> Automatisch erzeugt vom lokalen Tool `gen_evidence.py` (nicht Teil dieses Repos) - reproduzierbar, nicht handgepflegt.
 
 ## Metadaten
 
-- **Lauf (CET):** 2026-12-11T15:08:09+0100
-- **Testbefehl:** `<hermes-root>\AppData\Local\hermes\tools\python-3.14.9+20261021-win32-x64\python.exe -m pytest`
-- **Commit:** `7103f39b09f84cf069b6c88a34482e58f97f0b0c` (main)
-- **Commit-Zeitstempel:** 2026-12-11T14:10:25+01:00
+- **Lauf (CET):** 2026-12-14T16:54:44+0100
+- **Testbefehl:** `<hermes-root>\tools\test-evidence\.venv\Scripts\python.exe -m pytest`
+- **Commit:** `20c2836653f26d845e87dfaca4329f75e96a536d` (main)
+- **Commit-Zeitstempel:** 2026-12-14T16:41:26+01:00
 - **Working tree dirty:** nein
 - **Status:** `pass`
 - **Exit-Code:** 0
-- **Dauer:** 1.7 s
-- **Roh-Log:** `run-20261211T150814.log` (496 bytes)
-- **SHA256 (Log):** `0da990471f8ed21b799e0da9d403f4177e9f6a403f1718f2e835428542c8591a`
+- **Dauer:** 1.4 s
+- **Roh-Log:** `test-evidence/run-20261214T165448.log` (456 bytes)
+- **SHA256 (Log):** `4a7caf8990e2f8edebd4a3dfe08a2f54be1e012d250eb4de9a59ea34cd9b2314`
 
 ## Ergebnis
 
