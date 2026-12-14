@@ -158,8 +158,8 @@ def render_report(rows: list[dict]) -> str:
         lines.append(f"- **Domain:** {uc.domain}")
         lines.append(f"- **Risk class:** {uc.risk_level.value}")
         lines.append(f"- **Recommendation:** {s.recommendation}")
-        lines.append(f"- **Priority score:** {s.priority_score:.2f} "
-                     f"(value {s.value:.2f} × feasibility {s.feasibility:.2f} × risk {s.risk_factor:.2f})")
+        lines.append(f"- **Priority score:** {s.priority_score:.2f}, "
+                     f"computed as (0.5 × value {s.value:.2f} + 0.5 × feasibility {s.feasibility:.2f}) × risk {s.risk_factor:.2f}")
         lines.append(f"- **3-year net (realistic):** {_eur(roi.net_benefit)} · "
                      f"ROI {_pct(roi.roi_pct)} · payback {payback}")
         lines.append(f"- **Governance note:** {uc.risk_rationale.strip()}")

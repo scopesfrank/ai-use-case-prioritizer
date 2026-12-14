@@ -55,7 +55,7 @@ Priority Score = `(0.5 × Value + 0.5 × Feasibility) × Risk-Factor`  ·  value
 - **Domain:** Technical Support / Knowledge Management
 - **Risk class:** limited
 - **Recommendation:** Quick Win / Go
-- **Priority score:** 3.60 (value 4.00 × feasibility 4.00 × risk 0.90)
+- **Priority score:** 3.60, computed as (0.5 × value 4.00 + 0.5 × feasibility 4.00) × risk 0.90
 - **3-year net (realistic):** 392.200 € · ROI +330 % · payback 8 months
 - **Governance note:** Retrieves internal documents and quotes them to employees. No Annex III high-risk use, no biometric data, no automated decisions about people; the binding duty is the Art. 50 transparency notice (the user must know they are interacting with an AI system).
 
@@ -64,7 +64,7 @@ Priority Score = `(0.5 × Value + 0.5 × Feasibility) × Risk-Factor`  ·  value
 - **Domain:** Legal / Procurement
 - **Risk class:** limited
 - **Recommendation:** Strategic Bet
-- **Priority score:** 3.45 (value 4.67 × feasibility 3.00 × risk 0.90)
+- **Priority score:** 3.45, computed as (0.5 × value 4.67 + 0.5 × feasibility 3.00) × risk 0.90
 - **3-year net (realistic):** 464.800 € · ROI +175 % · payback 10 months
 - **Governance note:** Drafts and flags clauses for a human reviewer; output never binds on its own (human-in-the-loop). Transparency duty (Art. 50) plus an internal four-eyes rule before any external send. Not Annex III, but data sensitivity (contracts) drives governance and review effort.
 
@@ -73,7 +73,7 @@ Priority Score = `(0.5 × Value + 0.5 × Feasibility) × Risk-Factor`  ·  value
 - **Domain:** Human Resources
 - **Risk class:** high_risk
 - **Recommendation:** Defer / Park
-- **Priority score:** 2.20 (value 4.33 × feasibility 3.00 × risk 0.60)
+- **Priority score:** 2.20, computed as (0.5 × value 4.33 + 0.5 × feasibility 3.00) × risk 0.60
 - **3-year net (realistic):** -27.800 € · ROI -8 % · payback not within 36 months
 - **Governance note:** EU AI Act Annex III, point 4 (employment): AI systems used to filter, rank or evaluate candidates are HIGH-RISK. Requires a risk-management system, data governance, logging, human oversight and a quality management system before any deployment.
 
@@ -82,7 +82,7 @@ Priority Score = `(0.5 × Value + 0.5 × Feasibility) × Risk-Factor`  ·  value
 - **Domain:** Customer Service / People Analytics
 - **Risk class:** prohibited
 - **Recommendation:** No-Go / Prohibited
-- **Priority score:** 0.00 (value 4.33 × feasibility 3.33 × risk 0.00)
+- **Priority score:** 0.00, computed as (0.5 × value 4.33 + 0.5 × feasibility 3.33) × risk 0.00
 - **3-year net (realistic):** 381.200 € · ROI +91 % · payback 17 months
 - **Governance note:** EU AI Act Art. 5(1)(f): AI systems to infer emotions of a natural person in the workplace are a PROHIBITED practice. The business case is irrelevant - the use is barred. Hard stop, no scoring relief.
 

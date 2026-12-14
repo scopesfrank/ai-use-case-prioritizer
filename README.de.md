@@ -76,8 +76,9 @@ Bänder: ≥ 3,50 → *Quick Win / Go*, 2,50-3,49 → *Strategic Bet*, < 2,50 �
 *Defer / Park*, prohibited → *No-Go*.
 
 Alle Details - Gewichtungen, Gates, ROI-Methode, Szenariofaktoren - stehen in
-[`docs/methodology.md`](docs/methodology.md), jede finanzielle/technische
-Annahme in [`docs/assumptions_log.md`](docs/assumptions_log.md).
+[`docs/methodology.md`](docs/methodology.md); die wiederkehrenden finanziellen/technischen
+Annahmen in [`docs/assumptions_log.md`](docs/assumptions_log.md), alle Fallwerte
+in [`data/use_cases.yaml`](data/use_cases.yaml).
 
 ---
 
@@ -109,7 +110,7 @@ ai-use-case-prioritizer/
 ├── README.md / README.de.md      # Executive Summary, Charts, Ergebnistabelle
 ├── docs/
 │   ├── methodology.md            # Scoring, Gewichtungen, EU-AI-Act-Gates, ROI
-│   └── assumptions_log.md        # alle Finanz-/Technik-/Compliance-Annahmen
+│   └── assumptions_log.md        # die wiederkehrenden Finanz-/Technik-/Compliance-Annahmen
 ├── data/
 │   └── use_cases.yaml            # die 4 durchgerechneten Beispiel-Use-Cases
 ├── src/

@@ -73,8 +73,9 @@ Bands: ≥ 3.50 → *Quick Win / Go*, 2.50-3.49 → *Strategic Bet*, < 2.50 →
 *Defer / Park*, prohibited → *No-Go*.
 
 Everything - weights, gates, ROI method, scenario factors - is documented in
-[`docs/methodology.md`](docs/methodology.md), and every financial/technical
-assumption in [`docs/assumptions_log.md`](docs/assumptions_log.md).
+[`docs/methodology.md`](docs/methodology.md); the recurring financial/technical
+assumptions are in [`docs/assumptions_log.md`](docs/assumptions_log.md), and every
+per-case value lives in [`data/use_cases.yaml`](data/use_cases.yaml).
 
 ---
 
@@ -106,7 +107,7 @@ ai-use-case-prioritizer/
 ├── README.md / README.de.md      # executive summary, embedded charts, results
 ├── docs/
 │   ├── methodology.md            # scoring, weights, EU AI Act gates, ROI method
-│   └── assumptions_log.md        # every financial / technical / compliance assumption
+│   └── assumptions_log.md        # the recurring financial / technical / compliance assumptions
 ├── data/
 │   └── use_cases.yaml            # the 4 worked example use cases
 ├── src/
