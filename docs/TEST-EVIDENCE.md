@@ -4,16 +4,16 @@
 
 ## Metadaten
 
-- **Lauf (CET):** 2026-12-14T16:54:44+0100
+- **Lauf (CET):** 2026-12-21T21:28:30+0100
 - **Testbefehl:** `<hermes-root>\tools\test-evidence\.venv\Scripts\python.exe -m pytest`
-- **Commit:** `20c2836653f26d845e87dfaca4329f75e96a536d` (main)
-- **Commit-Zeitstempel:** 2026-12-14T16:41:26+01:00
+- **Commit:** `87aec1a76e4272a28a69a709109ce5e622403a6f` (main)
+- **Commit-Zeitstempel:** 2026-12-21T21:27:03+01:00
 - **Working tree dirty:** nein
 - **Status:** `pass`
 - **Exit-Code:** 0
-- **Dauer:** 1.4 s
-- **Roh-Log:** `test-evidence/run-20261214T165448.log` (456 bytes)
-- **SHA256 (Log):** `4a7caf8990e2f8edebd4a3dfe08a2f54be1e012d250eb4de9a59ea34cd9b2314`
+- **Dauer:** 2.9 s
+- **Roh-Log:** `test-evidence/run-20261221T212837.log` (456 bytes)
+- **SHA256 (Log):** `2b8d5a7f71a942cf4fbc8d926e1640e983578fa44d7f34470b3753b81a139550`
 
 ## Ergebnis
 
