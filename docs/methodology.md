@@ -125,6 +125,6 @@ All factors are documented in [`assumptions_log.md`](assumptions_log.md).
 
 - Inputs are validated on load by Pydantic models (`src/models.py`).
 - `python -m src.report_generator` regenerates the charts **and** the report
-  from `data/use_cases.yaml` - the README numbers and the report cannot drift.
+  from `data/use_cases.yaml` - so charts and report stay in sync; the README tables are maintained by hand and were last verified against the generated report on 2026-12-21.
 - The scoring/gate/ROI logic is covered by `tests/test_calculations.py`
   (including the prohibited hard-stop and the payback edge case).

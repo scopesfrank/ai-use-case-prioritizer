@@ -44,7 +44,7 @@ The `opex.inference_hosting` values are anchored to the **local, on-premise**
 setup measured in
 [`local-rag-rbac`](https://github.com/scopesfrank/local-rag-rbac): a
 GTX 1050 Ti (4 GB VRAM) hosting a small local LLM (~1.9 GB Q4) plus a CPU
-embedding model, ~1-3 s per query, no cloud egress. Key anchor points:
+embedding model, ~1.4 s median retrieval and ~2.5 s median generation per query (see eval_report.json in local-rag-rbac), no cloud egress. Key anchor points:
 
 - **Data sovereignty** by design (no cloud) - the reason a German SME picks
   on-premise in the first place.
