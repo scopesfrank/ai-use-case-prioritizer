@@ -11,7 +11,7 @@ from enum import Enum
 from pathlib import Path
 
 import yaml
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class RiskLevel(str, Enum):
@@ -64,6 +64,130 @@ class Benefits(BaseModel):
     error_reduction_annual: float = Field(default=0.0, ge=0)
 
 
+class ProcessStepDecisionType(str, Enum):
+    """Decision character of a single process step.
+
+    rule_based = regelbasiert, dynamic = dynamisch, creative = kreativ.
+    """
+
+    rule_based = "rule_based"
+    dynamic = "dynamic"
+    creative = "creative"
+
+
+class ProcessStep(BaseModel):
+    """One step of the described target process."""
+
+    id: str = Field(min_length=1)
+    description: str = Field(min_length=1)
+    decision_type: ProcessStepDecisionType
+    volume: int = Field(ge=0)                    # executions per month (planning assumption)
+
+
+class InputQuality(str, Enum):
+    """Structure level of the process input."""
+
+    structured = "structured"
+    semi_structured = "semi_structured"
+    unstructured = "unstructured"
+
+
+class InputFormat(str, Enum):
+    """Physical/logical form of the process input.
+
+    The planning catalogue names PDF, Mail, Freitext, Scan and Formular;
+    ``audio`` is added for telephony input (call recordings).
+    """
+
+    pdf = "pdf"
+    email = "email"
+    free_text = "free_text"
+    scan = "scan"
+    form = "form"
+    audio = "audio"
+
+
+class InputType(BaseModel):
+    """One input class: quality level plus the formats it arrives in."""
+
+    quality: InputQuality
+    formats: list[InputFormat] = Field(min_length=1)
+
+
+class DecisionType(str, Enum):
+    """Decision character of the use case as a whole."""
+
+    deterministic = "deterministic"
+    dynamic = "dynamic"
+    mixed = "mixed"
+
+
+class KnowledgeSource(BaseModel):
+    """A knowledge base the use case depends on."""
+
+    source: str = Field(min_length=1)
+    format: str = Field(min_length=1)
+    update_frequency: str = Field(min_length=1)
+    owner: str = Field(min_length=1)
+
+
+class IntegrationDirection(str, Enum):
+    """Data flow direction of a required integration."""
+
+    inbound = "inbound"
+    outbound = "outbound"
+    bidirectional = "bidirectional"
+
+
+class InterfaceType(str, Enum):
+    """Technical kind of the required interface."""
+
+    api = "api"
+    database = "database"
+    file = "file"
+    email = "email"
+    manual = "manual"
+
+
+class RequiredIntegration(BaseModel):
+    """A system the use case has to connect to."""
+
+    system: str = Field(min_length=1)
+    direction: IntegrationDirection
+    interface_type: InterfaceType
+    available: bool                             # interface already exists today?
+
+
+class RequirementProfile(BaseModel):
+    """Requirement profile of a use case (planning field catalogue, group A).
+
+    Purely additive description of process, volume, input, knowledge,
+    integrations, output and tolerance requirements. It does not enter the
+    priority score or the ROI calculation (see docs/methodology.md).
+    """
+
+    process_steps: list[ProcessStep] = Field(min_length=1)
+    volume_per_month: int = Field(ge=0)
+    cases_per_month: int = Field(ge=0)
+    peak_factor: float = Field(ge=1.0)          # peak load as a multiple of the average
+    input_types: list[InputType] = Field(min_length=1)
+    decision_type: DecisionType
+    knowledge_sources: list[KnowledgeSource]
+    required_integrations: list[RequiredIntegration]
+    output_channel: str = Field(min_length=1)
+    latency_tolerance: str = Field(min_length=1)
+    error_tolerance: str = Field(min_length=1)
+    languages: list[str] = Field(min_length=1)
+
+    @field_validator("languages")
+    @classmethod
+    def _iso_639_1_codes(cls, value: list[str]) -> list[str]:
+        for code in value:
+            if len(code) != 2 or not code.islower() or not code.isalpha():
+                raise ValueError(f"language must be a lowercase ISO 639-1 code, got {code!r}")
+        return value
+
+
 class UseCase(BaseModel):
     """A single candidate AI use case in the portfolio."""
 
@@ -77,6 +201,7 @@ class UseCase(BaseModel):
     capex: Capex
     opex: Opex
     benefits: Benefits
+    requirement_profile: RequirementProfile | None = None
 
 
 def load_use_cases(path: str | Path) -> list[UseCase]:
