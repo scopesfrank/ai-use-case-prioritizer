@@ -13,7 +13,14 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 from .models import RiskLevel  # noqa: E402
-from .scoring import QUICK_WIN_THRESHOLD, STRATEGIC_THRESHOLD  # noqa: E402
+from .scoring import (  # noqa: E402
+    QUICK_WIN_THRESHOLD,
+    REC_DEFER,
+    REC_NO_GO,
+    REC_QUICK_WIN,
+    REC_STRATEGIC,
+    STRATEGIC_THRESHOLD,
+)
 
 RISK_COLORS: dict[RiskLevel, str] = {
     RiskLevel.minimal: "#2e7d32",
@@ -30,6 +37,35 @@ RISK_LABELS: dict[RiskLevel, str] = {
 SCENARIO_ORDER = ("conservative", "realistic", "optimistic")
 SCENARIO_COLORS = {"conservative": "#8d9db6", "realistic": "#1f6feb", "optimistic": "#2e7d32"}
 
+AXIS_MIN, AXIS_MAX = 1.5, 5.3
+BAND_SHORT: dict[str, str] = {
+    REC_QUICK_WIN: "Quick Win",
+    REC_STRATEGIC: "Strategic Bet",
+    REC_DEFER: "Defer / Park",
+    REC_NO_GO: "No-Go",
+}
+
+
+def band_label(priority: float, risk_level: RiskLevel | None = None) -> str:
+    """Recommendation band for a priority score, using the scoring thresholds."""
+    if risk_level == RiskLevel.prohibited:
+        return REC_NO_GO
+    if priority >= QUICK_WIN_THRESHOLD:
+        return REC_QUICK_WIN
+    if priority >= STRATEGIC_THRESHOLD:
+        return REC_STRATEGIC
+    return REC_DEFER
+
+
+def score_boundary(threshold: float, risk_factor: float = 1.0) -> float:
+    """Sum ``value + feasibility`` at which a priority score hits ``threshold``.
+
+    priority = (0.5 * value + 0.5 * feasibility) * risk_factor, so the iso-score
+    line in the value/feasibility plane is
+    ``value = 2 * threshold / risk_factor - feasibility``.
+    """
+    return 2.0 * threshold / risk_factor
+
 
 def _bubble_sizes(nets: list[float]) -> list[float]:
     peak = max((abs(n) for n in nets), default=1.0) or 1.0
@@ -37,7 +73,7 @@ def _bubble_sizes(nets: list[float]) -> list[float]:
 
 
 def generate_priority_matrix(rows: list[dict], out_path: str | Path) -> Path:
-    """2x2 bubble chart: feasibility (x) vs value (y)."""
+    """Bubble chart: feasibility (x) vs value (y), with iso-score band lines."""
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -53,32 +89,46 @@ def generate_priority_matrix(rows: list[dict], out_path: str | Path) -> Path:
             s=size, color=color, alpha=0.55, edgecolors=color, linewidths=1.8, zorder=3,
         )
         # stagger labels vertically so neighbouring bubbles never collide
-        dy = 15 if idx % 2 == 0 else -15
+        dy = 24 if idx % 2 == 0 else -24
+        band = band_label(r["score"].priority_score, uc.risk_level)
         ax.annotate(
-            uc.id, (r["score"].feasibility, r["score"].value),
+            f"{uc.id}\n{BAND_SHORT[band]}",
+            (r["score"].feasibility, r["score"].value),
             xytext=(0, dy), textcoords="offset points",
             ha="center", va="bottom" if dy > 0 else "top",
             fontsize=9, fontweight="bold", zorder=4,
         )
 
-    ax.axvline(3.0, color="#999999", linewidth=0.8, linestyle="--", zorder=1)
-    ax.axhline(3.0, color="#999999", linewidth=0.8, linestyle="--", zorder=1)
+    # Iso-score boundaries: priority = (0.5 * value + 0.5 * feasibility) * risk.
+    # Drawn for the neutral risk factor 1.0; each bubble carries the band its own
+    # score yields (risk factor included).
+    xs = [AXIS_MIN, AXIS_MAX]
+    for threshold in (QUICK_WIN_THRESHOLD, STRATEGIC_THRESHOLD):
+        intercept = score_boundary(threshold)
+        ax.plot(xs, [intercept - x for x in xs],
+                color="#999999", linewidth=0.8, linestyle="--", zorder=1)
 
-    ax.set_xlim(1.5, 5.3)
-    ax.set_ylim(1.5, 5.3)
+    ax.set_xlim(AXIS_MIN, AXIS_MAX)
+    ax.set_ylim(AXIS_MIN, AXIS_MAX)
     ax.set_xlabel("Feasibility  (data / complexity / org readiness)  →", fontsize=11)
     ax.set_ylabel("Business value  (financial / strategic / bottleneck)  →", fontsize=11)
     ax.set_title(
         "AI use-case portfolio - priority matrix\n"
-        "bubble size = |3-year net benefit (realistic)|   ·   colour = EU AI Act risk class",
-        fontsize=12,
+        "bubble size = |3-year net benefit (realistic)|   ·   colour = EU AI Act risk class\n"
+        "bands: priority = (0.5 · value + 0.5 · feasibility) · risk factor\n"
+        f"dashed lines = score {QUICK_WIN_THRESHOLD:g} / {STRATEGIC_THRESHOLD:g} at risk factor 1.0"
+        "   ·   prohibited cases are gated to No-Go",
+        fontsize=10,
     )
 
-    # quadrant hints
-    ax.text(4.9, 4.9, "Quick Win", ha="right", va="top", fontsize=10, color="#2e7d32", alpha=0.7)
-    ax.text(1.65, 4.9, "Strategic Bet", ha="left", va="top", fontsize=10, color="#1f6feb", alpha=0.7)
-    ax.text(4.9, 1.65, "Low priority", ha="right", va="bottom", fontsize=10, color="#888888", alpha=0.7)
-    ax.text(1.65, 1.65, "Park", ha="left", va="bottom", fontsize=10, color="#888888", alpha=0.7)
+    # band hints (score condition, not raw axis midpoints)
+    ax.text(AXIS_MAX - 0.1, AXIS_MAX - 0.1, f"Quick Win (score >= {QUICK_WIN_THRESHOLD:g})",
+            ha="right", va="top", fontsize=10, color="#2e7d32", alpha=0.7)
+    ax.text(AXIS_MIN + 0.12, 3.45,
+            f"Strategic Bet ({STRATEGIC_THRESHOLD:g} to {QUICK_WIN_THRESHOLD:g})",
+            ha="left", va="bottom", fontsize=10, color="#1f6feb", alpha=0.7)
+    ax.text(AXIS_MIN + 0.1, AXIS_MIN + 0.1, f"Defer / Park (score < {STRATEGIC_THRESHOLD:g})",
+            ha="left", va="bottom", fontsize=10, color="#888888", alpha=0.7)
 
     present = [rl for rl in RiskLevel if any(r["uc"].risk_level == rl for r in rows)]
     handles = [
@@ -136,6 +186,8 @@ def generate_roi_comparison(rows: list[dict], out_path: str | Path) -> Path:
 __all__ = [
     "generate_priority_matrix",
     "generate_roi_comparison",
+    "band_label",
+    "score_boundary",
     "QUICK_WIN_THRESHOLD",
     "STRATEGIC_THRESHOLD",
 ]

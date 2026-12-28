@@ -6,19 +6,23 @@ from pathlib import Path
 import pytest
 
 from src.models import RiskLevel, load_use_cases
+from src.report_generator import build_rows
 from src.roi_calculator import ADOPTION, SCENARIOS, _payback_months, compute
 from src.scoring import (
+    QUICK_WIN_THRESHOLD,
     REC_DEFER,
     REC_NO_GO,
     REC_QUICK_WIN,
     REC_STRATEGIC,
     RISK_FACTOR,
+    STRATEGIC_THRESHOLD,
     feasibility_score,
     priority_score,
     recommendation_for,
     score,
     value_score,
 )
+from src.visualize import band_label, generate_priority_matrix, score_boundary
 
 ROOT = Path(__file__).resolve().parent.parent
 USE_CASES = load_use_cases(ROOT / "data" / "use_cases.yaml")
@@ -118,3 +122,35 @@ def test_scenario_ordering_conservative_lt_optimistic():
 def test_payback_none_when_never_recovers():
     # costs swamp benefits -> payback stays None
     assert _payback_months(capex=1_000_000, opex_annual=100_000, benefits=[1_000, 1_000, 1_000]) is None
+
+
+# --- priority matrix bounds ------------------------------------------------
+def test_matrix_band_uses_scoring_thresholds():
+    assert band_label(QUICK_WIN_THRESHOLD) == REC_QUICK_WIN
+    assert band_label(QUICK_WIN_THRESHOLD - 0.01) == REC_STRATEGIC
+    assert band_label(STRATEGIC_THRESHOLD) == REC_STRATEGIC
+    assert band_label(STRATEGIC_THRESHOLD - 0.01) == REC_DEFER
+    assert band_label(5.0, RiskLevel.prohibited) == REC_NO_GO
+
+
+def test_matrix_band_matches_recommendation():
+    for uc in USE_CASES:
+        res = score(uc)
+        assert band_label(res.priority_score, uc.risk_level) == res.recommendation
+
+
+def test_score_boundary_lies_on_the_threshold():
+    for threshold in (QUICK_WIN_THRESHOLD, STRATEGIC_THRESHOLD):
+        total = score_boundary(threshold)  # value + feasibility at risk factor 1.0
+        feasibility = 3.0
+        value = total - feasibility
+        assert 0.5 * value + 0.5 * feasibility == pytest.approx(threshold)
+    # a limited-risk case (factor 0.90) needs a higher value + feasibility sum
+    assert score_boundary(QUICK_WIN_THRESHOLD, 0.90) == pytest.approx(
+        2 * QUICK_WIN_THRESHOLD / 0.90
+    )
+
+
+def test_priority_matrix_renders_with_threshold_bands(tmp_path):
+    out = generate_priority_matrix(build_rows(USE_CASES), tmp_path / "priority_matrix.png")
+    assert out.exists() and out.stat().st_size > 0
