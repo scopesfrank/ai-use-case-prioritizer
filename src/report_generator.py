@@ -15,6 +15,8 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import yaml
+
 from .models import UseCase, load_use_cases
 from .roi_calculator import RoiResult, compute_all_scenarios
 from .scoring import ScoreResult, priority_score, score
@@ -175,10 +177,26 @@ def render_report(rows: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def main() -> int:
-    use_cases_path = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_USE_CASES
-    use_cases = load_use_cases(use_cases_path)
-    rows = build_rows(use_cases)
+def main(argv: list[str] | None = None) -> int:
+    args = sys.argv[1:] if argv is None else list(argv)
+    if len(args) > 1:
+        print(
+            f"error: expected at most one use-case file argument, got {len(args)}",
+            file=sys.stderr,
+        )
+        return 2
+
+    use_cases_path = Path(args[0]) if args else DEFAULT_USE_CASES
+    if not use_cases_path.is_file():
+        print(f"error: use-case file not found: {use_cases_path}", file=sys.stderr)
+        return 2
+
+    try:
+        use_cases = load_use_cases(use_cases_path)
+        rows = build_rows(use_cases)
+    except (ValueError, yaml.YAMLError) as exc:  # ValueError covers pydantic ValidationError
+        print(f"error: invalid use-case file {use_cases_path}: {exc}", file=sys.stderr)
+        return 2
 
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     CHARTS_DIR.mkdir(parents=True, exist_ok=True)

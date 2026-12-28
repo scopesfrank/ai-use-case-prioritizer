@@ -24,3 +24,10 @@ jobs:
         run: python -m pytest -q
       - name: Build charts & report (smoke test)
         run: python -m src.report_generator
+      - name: Check generated report matches committed files
+        run: |
+          # The Markdown report is deterministic and must be committed up to date.
+          git diff --exit-code -- reports/portfolio_summary.md
+          # Charts are binary and depend on the matplotlib build; smoke-check them only.
+          test -s reports/charts/priority_matrix.png
+          test -s reports/charts/roi_comparison.png

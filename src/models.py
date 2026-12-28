@@ -205,6 +205,33 @@ class UseCase(BaseModel):
 
 
 def load_use_cases(path: str | Path) -> list[UseCase]:
-    """Load and validate the use-case portfolio from a YAML file."""
+    """Load and validate the use-case portfolio from a YAML file.
+
+    Raises ``ValueError`` with a readable message when the document structure is
+    wrong (not a mapping, missing or non-list ``use_cases``, entry is not a
+    mapping, missing/empty ``id``, duplicate ``id``). Pydantic field errors
+    surface as ``ValidationError`` (a ``ValueError`` subclass).
+    """
     data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
-    return [UseCase(**uc) for uc in data["use_cases"]]
+    if not isinstance(data, dict):
+        raise ValueError(
+            f"use-case file must contain a mapping at the top level, got {type(data).__name__}"
+        )
+    if "use_cases" not in data:
+        raise ValueError("missing required top-level key 'use_cases'")
+    entries = data["use_cases"]
+    if not isinstance(entries, list):
+        raise ValueError(f"'use_cases' must be a list, got {type(entries).__name__}")
+
+    seen: set[str] = set()
+    for index, entry in enumerate(entries):
+        if not isinstance(entry, dict):
+            raise ValueError(f"use_cases[{index}] must be a mapping, got {type(entry).__name__}")
+        uc_id = entry.get("id")
+        if not isinstance(uc_id, str) or not uc_id.strip():
+            raise ValueError(f"use_cases[{index}] must have a non-empty string 'id'")
+        if uc_id in seen:
+            raise ValueError(f"duplicate use case id {uc_id!r} at use_cases[{index}]")
+        seen.add(uc_id)
+
+    return [UseCase(**entry) for entry in entries]
